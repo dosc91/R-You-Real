@@ -1,0 +1,506 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regression Modelling Step by Step | OG and live LDT</title><style>
+:root{--blue:#006AB3;--dark:#003863;--pale:#F1F8FE;--text:#3D3D43}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:var(--text);line-height:1.65;margin:0;background:white}main{max-width:900px;margin:auto;padding:45px 35px 70px}header{border-top:7px solid var(--blue);padding-top:22px}h1,h2,h3{color:var(--dark);line-height:1.25}h1{font-size:2.5rem;margin-bottom:.5rem}h2{margin-top:2.5rem;font-size:1.55rem}a{color:var(--blue)}.subtitle{font-size:1.2rem;color:var(--blue)}.meta{font-size:.9rem}nav{margin:30px 0;padding:18px 24px;background:var(--pale)}nav ol{columns:2;column-gap:35px}nav li{break-inside:avoid;margin-bottom:6px}pre{background:#f5f7f9;border:1px solid #dadada;border-radius:5px;padding:16px;overflow-x:auto;line-height:1.5;font-size:.92rem}code{font-family:Consolas,monospace}p code,li code{color:var(--dark);background:var(--pale);padding:1px 4px}.level{font-size:.8rem;color:var(--blue);font-weight:bold;text-transform:uppercase;letter-spacing:.06em}details{border-left:3px solid var(--blue);padding:8px 18px;margin:22px 0 35px;background:var(--pale)}summary{color:var(--dark);font-weight:bold;cursor:pointer}li{margin-bottom:8px}.callout-note{border-left:3px solid var(--blue)}.callout-tip{border-left-color:var(--dark)}footer{border-top:1px solid #dadada;margin-top:40px;padding-top:16px;font-size:.85rem}@media(max-width:650px){main{padding:25px 20px}nav ol{columns:1}h1{font-size:2rem}}@media print{nav{display:none}main{max-width:none;padding:0}details{background:white}h2,summary{break-after:avoid}pre{white-space:pre-wrap}a{color:inherit}}
+
+
+/* Stronger HHU highlights and exercise separation */
+h1, h2, h3 { color: #006AB3 !important; }
+header { border-top: 8px solid #006AB3; }
+section[id^="task"] {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 4px solid #006AB3;
+}
+section[id^="task"] > h2 {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.2rem;
+  background: #006AB3;
+  color: #FFFFFF !important;
+  border-radius: 4px;
+}
+section[id^="task"] details {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: 1px solid #B7D8EE;
+  border-left: 5px solid #006AB3;
+  border-radius: 4px;
+  background: #F1F8FE;
+}
+section[id^="task"] details > summary {
+  padding: .85rem 1.1rem;
+  color: #006AB3;
+  background: #E1F0FA;
+}
+section[id^="task"] details > :not(summary) {
+  margin-left: 1.1rem;
+  margin-right: 1.1rem;
+}
+section[id^="task"] details > :last-child { margin-bottom: 1.1rem; }
+section.level1 {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 4px solid #006AB3;
+}
+section.level1 > h1 {
+  padding: 1rem 1.2rem;
+  background: #006AB3;
+  color: #FFFFFF !important;
+  border-radius: 4px;
+}
+.callout.callout-note {
+  border-left: 5px solid #006AB3 !important;
+  margin-bottom: 1.75rem;
+}
+.callout.callout-note > .callout-header {
+  background: #E1F0FA !important;
+  color: #003863 !important;
+}
+.callout.callout-tip {
+  border-left: 5px solid #006AB3 !important;
+  background: #F1F8FE;
+  margin-bottom: 2.5rem;
+}
+.callout.callout-tip > .callout-header {
+  background: #E1F0FA !important;
+  color: #006AB3 !important;
+}
+@media print {
+  section[id^="task"], section.level1 { margin-top: 2rem; }
+  section[id^="task"] > h2, section.level1 > h1 {
+    background: #E1F0FA;
+    color: #006AB3 !important;
+  }
+}
+
+/* Worksheet tables and readable output */
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.95rem}th,td{padding:.55rem .7rem;border-bottom:1px solid #cbdce8;text-align:left;vertical-align:top}th{background:#e1f0fa;color:#003863}thead{display:table-header-group}summary:focus-visible,a:focus-visible{outline:3px solid #006AB3;outline-offset:3px}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}details ol{padding-left:1.5rem}details pre{background:#fff}section[id^="task"] h2{font-size:1.4rem}#to-finish{margin-top:2.5rem}@media(max-width:650px){table{font-size:.85rem}th,td{padding:.4rem}.subtitle{font-size:1.05rem}}
+
+.paper{border-left:3px solid #006ab3;padding:.65rem .9rem;background:#f1f8fe;font-size:.96rem}.table-wrap{overflow-x:auto;margin:1rem 0}table{margin:0}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}pre{white-space:pre;overflow-x:auto}.extension{font-size:.9rem;color:#003863}details table{background:white}section[id^="task"] h2{font-size:1.4rem}summary:focus-visible{outline:3px solid #006ab3;outline-offset:3px}
+/* Regression worksheet figures and links */
+.connection{border-left:3px solid #006AB3;padding:.55rem .85rem;background:#f1f8fe;margin:1.1rem 0}.extension-note{font-weight:bold;color:#006AB3}.worked-figure{margin:1.5rem 0}.worked-figure img{display:block;max-width:100%;height:auto;border:1px solid #d8e3eb}.worked-figure figcaption{font-size:.85rem;color:#555;margin-top:.35rem}.table-wrap{overflow-x:auto}.source-links{font-size:.88rem}details code{word-break:normal}nav a{overflow-wrap:anywhere}
+
+/* Live walkthrough */
+.walk-question{border-left:3px solid #006ab3;padding:.6rem .9rem;background:#f1f8fe;margin:1.2rem 0}.part-label{font-size:.82rem;font-weight:bold;color:#006ab3;text-transform:uppercase;letter-spacing:.04em}.optional-code{border-left:3px solid #b7d8ee;background:#fff;margin:1.4rem 0;padding:.6rem .9rem}.optional-code summary{padding:0!important;background:white!important;font-size:.95rem}.r-output{font-size:.82rem;line-height:1.35;white-space:pre;overflow-x:auto;background:white}.step-figure{margin:1.3rem 0}.step-figure img{max-width:100%;height:auto;display:block}.step-figure figcaption{font-size:.85rem;color:#555}.table-wrap{overflow-x:auto}h3{margin-top:1.8rem}.step-code{margin:1rem 0}
+</style></head><body><main><header><h1>Regression Modelling Step by Step</h1><p class="subtitle">OG LDT pairs and our live class experiment</p><p class="meta">R You Real? · Dr. Dominic Schmitz</p></header><p>We will fit <strong>one-predictor RT models</strong>, one short block at a time. Run the code in order, discuss the output, then open the <strong>Worked result</strong>. The page can also be used as a reference after the session.</p>
+<p>The <strong>OG dataset</strong> is the simulated, paper-calibrated data from Session 06. An RT measures a response to an <strong>entire pair of strings</strong>. The <strong>live LDT dataset</strong> contains the class observations from Session 03; there we model <strong>one mean correct RT per item</strong>, as in Session 07.</p>
+<p><strong>Main route: Steps 1–9.</strong> Step 10 is an extension. Everything uses <strong>base R</strong>; no packages are needed.</p>
+<h2>Preparation</h2>
+<p>Keep your script and both files in the same folder:</p>
+<ul>
+<li><code>Meyer_Schvaneveldt_1971_simulated.RData</code></li>
+<li><code>Live_LDT_regression.RData</code></li>
+</ul>
+<p>Save your R script, then in RStudio choose <strong>Session → Set Working Directory → To Source File Location</strong>. If using the ZIP, extract it first.</p>
+<h2>The tables we will use</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One row</th>
+<th>Outcome used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>og1</code></td>
+<td>One correct pair response in Experiment I</td>
+<td><code>log_rt</code></td>
+</tr>
+<tr>
+<td><code>og2</code></td>
+<td>One correct pair response in Experiment II</td>
+<td><code>log_rt</code></td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>One live LDT item’s mean correct RT</td>
+<td><code>rt_ms</code></td>
+</tr>
+<tr>
+<td><code>words</code></td>
+<td>One word’s mean correct RT; a subset of <code>items</code></td>
+<td><code>rt_ms</code></td>
+</tr>
+</tbody></table></div>
+<p>The OG file also loads <code>participant_data</code>; the models here use <code>data_ldt</code>. The live file supplies the prepared <code>items</code> table and the underlying <code>live_ldt</code> trial table.</p>
+<h3>Predictor names</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Predictor</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OG <code>condition</code></td>
+<td><code>associated</code>, <code>unassociated</code>, <code>word_nonword</code>, <code>nonword_word</code>, or <code>nonword_nonword</code>; order is top/bottom</td>
+</tr>
+<tr>
+<td>Live <code>word_length</code></td>
+<td>Number of letters in the actual stimulus spelling</td>
+</tr>
+<tr>
+<td>Live <code>frequency</code></td>
+<td><code>high</code> or <code>low</code> for words; the value <code>nonword</code> is excluded by selecting words</td>
+</tr>
+<tr>
+<td>Live <code>type</code></td>
+<td><code>word</code> or <code>nonword</code></td>
+</tr>
+</tbody></table></div>
+<p>The live item means are prepared from correct, non-timeout responses. Each item contributes one row to those models. The same item-mean approach was used in the earlier regression exercises.</p>
+<h2>The repeated model pattern</h2>
+<p>Fit the model with <code>lm(outcome ~ predictor, data = ...)</code>, then use <code>anova(model)</code> and <code>summary(model)</code>. The actual commands appear in each step below.</p>
+<p>In <code>anova()</code>, read the <strong>predictor row</strong> for F and p. In <code>summary()</code>, read the <strong>predictor coefficient</strong> for size, direction, and its p-value. The intercept gives the baseline prediction; its p-value answers a different question.</p>
+<p>A numeric coefficient describes a change per unit. A categorical coefficient compares a group with the <strong>reference group</strong>, identified in each worked result. Use <strong>.05</strong> for the significance decisions here.</p>
+<nav aria-label="Modelling steps"><strong>The walkthrough</strong><ol><li><a href="#task1">Load the OG data and select RTs</a></li><li><a href="#task2">Look at the RT distribution</a></li><li><a href="#task3">Create log RT</a></li><li><a href="#task4">OG model 1 Association</a></li><li><a href="#task5">OG model 2 Word pairs and nonword pairs</a></li><li><a href="#task6">Load the live LDT item means</a></li><li><a href="#task7">Live model 1 Word length</a></li><li><a href="#task8">Live model 2 High and low frequency</a></li><li><a href="#task9">Live model 3 Words and nonwords</a></li><li><a href="#task10">Extension Mixed-pair order in both experiments</a></li></ol></nav><section id="task1"><h2>Step 1 Load the OG data and select RTs</h2><p class="part-label">OG LDT</p><p class="walk-question">Which experiment does each table contain, and what does one row represent?</p><div class="step-code"><pre><code class="language-r">load(&quot;Meyer_Schvaneveldt_1971_simulated.RData&quot;)
+og1 &lt;- subset(data_ldt, correct == 1 &amp; experiment == &quot;I&quot;)
+og2 &lt;- subset(data_ldt, correct == 1 &amp; experiment == &quot;II&quot;)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p><code>og1</code> contains <strong>1036 correct trials from Experiment I</strong>; <code>og2</code> contains <strong>2085 from Experiment II</strong>. One row is one response to a <strong>pair of strings</strong>. We keep the experiments separate because their response tasks differ. The file is the same <strong>simulated, paper-calibrated dataset</strong> used in Session 06.</p>
+</details><details class="optional-code"><summary>Check the selection</summary><pre><code class="language-r">nrow(og1)
+nrow(og2)
+head(og1[c(&quot;experiment&quot;, &quot;condition&quot;, &quot;rt_ms&quot;)])
+</code></pre>
+<pre class="r-output"><code>[1] 1036
+[1] 2085
+  experiment       condition rt_ms
+1          I    unassociated  1229
+2          I      associated   747
+4          I nonword_nonword   933
+6          I    nonword_word   922
+7          I    unassociated   693
+8          I      associated   900</code></pre></details></section><section id="task2"><h2>Step 2 Look at the RT distribution</h2><p class="part-label">OG LDT</p><p class="walk-question">Where are most RTs? Which side has the longer tail?</p><div class="step-code"><pre><code class="language-r">hist(og1$rt_ms, xlab = &quot;RT (ms)&quot;)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>Most RTs fall roughly between <strong>500 and 1300 ms</strong>. There is a <strong>right tail</strong>, with a few much longer responses; the full range is <strong>322–2550 ms</strong>. We will use a log scale for the OG models to compress large RTs and describe relative differences.</p>
+<figure class="step-figure"><img loading="lazy" src="data:image/png;base64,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" alt="Correct OG Experiment I trial RTs before transformation."><figcaption>Correct OG Experiment I trial RTs before transformation.</figcaption></figure></details></section><section id="task3"><h2>Step 3 Create log RT</h2><p class="part-label">OG LDT</p><p class="walk-question">What happens to the long RTs when we change the scale?</p><div class="step-code"><pre><code class="language-r">og1$log_rt &lt;- log(og1$rt_ms)
+og2$log_rt &lt;- log(og2$rt_ms)
+hist(og1$log_rt, xlab = &quot;log RT&quot;)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p><code>log()</code> takes the <strong>natural logarithm</strong>. The long RTs are compressed, while differences among smaller RTs become more spread out. The outcome for the following OG models is <strong>log RT</strong>, so their coefficients are not milliseconds. We use the same transformation in both experiments.</p>
+<figure class="step-figure"><img loading="lazy" src="data:image/png;base64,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" alt="The same OG Experiment I trial RTs on the natural-log scale."><figcaption>The same OG Experiment I trial RTs on the natural-log scale.</figcaption></figure></details></section><section id="task4"><h2>Step 4 OG model 1 Association</h2><p class="part-label">OG LDT</p><p class="walk-question">In Experiment I, do associated and unassociated word pairs differ in RT?</p><div class="step-code"><pre><code class="language-r">assoc &lt;- subset(og1, top_type == &quot;word&quot; &amp; bottom_type == &quot;word&quot;)
+m_assoc &lt;- lm(log_rt ~ condition, data = assoc)
+anova(m_assoc)
+summary(m_assoc)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>The model uses <strong>533 correct word-pair trials</strong>. Its reference condition is <strong>associated</strong>.</p>
+<ul>
+<li>In <code>anova()</code>, read the <strong>condition</strong> row: <strong>F(1, 531) = 12.419, p ≈ .000462</strong>.</li>
+<li>In <code>summary()</code>, <strong>conditionunassociated = +0.08737</strong>. Unassociated pairs have a higher predicted log RT, so responses are <strong>slower</strong>.</li>
+<li>The intercept, <strong>6.71519</strong>, is the predicted log RT for associated pairs.</li>
+</ul>
+<p>The optional line gives <strong>+9.13%</strong>: after reversing the log transformation, the fitted value for unassociated pairs is about <strong>1.091 times</strong> the associated-pair value. <code>[2]</code> selects the second coefficient, the condition difference. This percentage compares back-transformed fitted values, not the arithmetic mean RTs.</p>
+<p>These are new single-predictor regressions on the earlier teaching data; their F-values are not the participant ANOVA values reported in the paper.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: log_rt
+           Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+condition   1  1.017  1.0171  12.419 0.0004616 ***
+Residuals 531 43.487  0.0819                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = log_rt ~ condition, data = assoc)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.75756 -0.20815  0.00205  0.20942  0.69686 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            6.71519    0.01742 385.574  &lt; 2e-16 ***
+conditionunassociated  0.08737    0.02479   3.524 0.000462 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.2862 on 531 degrees of freedom
+Multiple R-squared:  0.02285,	Adjusted R-squared:  0.02101 
+F-statistic: 12.42 on 1 and 531 DF,  p-value: 0.0004616</code></pre></details><details class="optional-code"><summary>Optional Convert the log difference to a percentage</summary><pre><code class="language-r">100 * (exp(coef(m_assoc)[2]) - 1)
+</code></pre>
+<pre class="r-output"><code>conditionunassociated 
+             9.130458</code></pre></details></section><section id="task5"><h2>Step 5 OG model 2 Word pairs and nonword pairs</h2><p class="part-label">OG LDT</p><p class="walk-question">In Experiment II, are nonword/nonword pairs slower than unassociated word/word pairs? Both require the response “same”.</p><div class="step-code"><pre><code class="language-r">pairs &lt;- subset(og2, condition %in% c(&quot;unassociated&quot;, &quot;nonword_nonword&quot;))
+m_pairs &lt;- lm(log_rt ~ condition, data = pairs)
+anova(m_pairs)
+summary(m_pairs)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>The model uses <strong>788 correct trials</strong>. We have kept only the two named conditions; <code>%in%</code> means “matches either of these labels”. The reference is <strong>unassociated word pairs</strong>.</p>
+<ul>
+<li><code>anova()</code>: <strong>F(1, 786) = 57.910, p ≈ 7.861e-14</strong>.</li>
+<li><code>summary()</code>: <strong>conditionnonword_nonword = +0.14625</strong>. The positive coefficient means <strong>slower responses to two nonwords</strong>.</li>
+<li>The baseline predicted log RT is <strong>7.03425</strong>.</li>
+</ul>
+<p>The optional conversion gives <strong>+15.75%</strong> in the back-transformed fitted value. This is a comparison between <strong>whole pairs</strong>, rather than a single-word lexical-decision effect.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: log_rt
+           Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+condition   1  3.748  3.7477   57.91 7.861e-14 ***
+Residuals 786 50.867  0.0647                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = log_rt ~ condition, data = pairs)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.88155 -0.16516  0.00678  0.17212  0.65350 
+
+Coefficients:
+                         Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)               7.03425    0.01569  448.42  &lt; 2e-16 ***
+conditionnonword_nonword  0.14625    0.01922    7.61 7.86e-14 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.2544 on 786 degrees of freedom
+Multiple R-squared:  0.06862,	Adjusted R-squared:  0.06744 
+F-statistic: 57.91 on 1 and 786 DF,  p-value: 7.861e-14</code></pre></details><details class="optional-code"><summary>Optional Convert the log difference to a percentage</summary><pre><code class="language-r">100 * (exp(coef(m_pairs)[2]) - 1)
+</code></pre>
+<pre class="r-output"><code>conditionnonword_nonword 
+                15.74829</code></pre></details></section><section id="task6"><h2>Step 6 Load the live LDT item means</h2><p class="part-label">Live class LDT</p><p class="walk-question">What does one row represent now? Is the RT distribution as stretched as the OG trial distribution?</p><div class="step-code"><pre><code class="language-r">load(&quot;Live_LDT_regression.RData&quot;)
+head(items)
+hist(items$rt_ms, xlab = &quot;Mean correct RT per item (ms)&quot;)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p><code>items</code> has <strong>60 rows</strong>: <strong>40 words and 20 nonwords</strong>. One row is one item’s <strong>mean correct RT across the class</strong>. These means use the <strong>546 correct, non-timeout responses</strong> in the actual class file, following the item-mean approach from Session 07.</p>
+<p>The item means range from <strong>575.94 to 965.47 ms</strong>. This distribution is much less stretched than the OG trial RTs. For the live-data models, we keep <strong>RT in milliseconds</strong>, so coefficients describe millisecond differences.</p>
+<p><code>word_length</code> is calculated from each actual stimulus spelling. <code>frequency</code> retains the <strong>high/low groups from Session 03</strong>; it is not a continuous corpus-frequency measurement.</p>
+<h3>R output</h3><pre class="r-output"><code>stimulus    type    rt_ms word_length frequency
+1   bloufs nonword 757.8444           6   nonword
+2    blouk nonword 648.6667           5   nonword
+3    bloup nonword 763.8714           5   nonword
+4   blouts nonword 965.4667           6   nonword
+5    cloof nonword 811.8250           5   nonword
+6   clooks nonword 926.4500           6   nonword</code></pre><figure class="step-figure"><img loading="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAKoCAMAAADTUiUOAAAA7VBMVEUAAAAAADoAAGYAOjoAOmYAOpAAZrY6AAA6AGY6OgA6Ojo6OmY6Zjo6ZmY6ZpA6ZrY6kLY6kNtmAABmOgBmOjpmOmZmZgBmZjpmZmZmZpBmkJBmkLZmkNtmtpBmtttmtv+QOgCQZjqQZmaQZpCQkDqQkGaQkJCQkLaQtraQttuQtv+Q29uQ2/+2ZgC2Zjq2kDq2kGa2kJC2tpC2tra2ttu227a229u22/+2/7a2/9u2///T09PbkDrbkGbbtmbbtpDbtrbbttvb25Db27bb29vb2//b/7bb////tmb/25D/27b/29v//7b//9v///+ZKlJVAAAACXBIWXMAABJ0AAASdAHeZh94AAAgAElEQVR4nO2dC3sbyXlmC7xhJcXSkFRsjeWVqEmym0lEjpJxxF0tPJrEcghyCPz/n7N9A9AN4sICu/DVW3XOYw8hEnz7ZeM77AsaoJsCQPI46wIAEB5EB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEhwCM3XvrCtAB0a24P3ONDWPnDr5Unxh8fHC3yad/2UebX545NzhdVKub7Ljwr+fOuRfXS5/d008CK0F0Kx4neuHMPraNI1eyLPqOC7+qwpZ/mD39JLAaRLfiUaIv7hSUyYVzJzftpZZNdlz42DUc37Q+u6efBNaA6FY8EH3znfbU5ekLr35p/OLeLn0zotuC6Fas3aLffRgW+73VIe5lvWk8Ke/19XV54Ptj8913H4r7vCvv8L7a8T79y9AdXRfHwcWxtjt8N62/+f1d8U3Vp4du8Kfu8tt5SxbWTVoL/2tx38HL6/Wprc6F6IOPY/d+VB0KzKqdt36SBVvDoC8Q3Yp1ot8Omz3f923Ry+1ka3+4udOruejPXRXSfEMlVHH7d9U/Dj5fdA7BSzp5l0u72suij5qD7vfrUtudZ6LXUbNqv18n+uYw6AtEt2KN6KUn76aTn9rensxdbFwpv9ctdGhE/K5MKmwd1SfCFt/S0D4+6ORtEX1+0L0utdO5WvwfWqJX1dr7JqtarAuDnkB0K9qytkTvngib/TYoXTsu9m+vFmZ/dzP9Olz8szqXVm/gy01iszvw3U216S52jUed0+BLeSt33WefLROK3wF35/NfCsupDzsXn377tzJqXm3lMfr2MOgJRLdivejF1P/vvy3u1OwwV9vb6kxX9c9q2ziei94+X998U/M9I9e2v2Epb6PoxXdW6fXuwqrUbufqV0LJq2mr2jrRt4VBPyC6FWtEn+3ODt62toOlj/UR9qhUY/7P5sujxW735NcfytNxjejlb4PFgcFCtKW8zaKPOzVXpnY6T+tTha5bbZ3o28OgDxDdinUn4+anyVbswTf3nf+zvG/bpsmHmZKbRV9e9mNFr4/cH6Z2Otex765m5wt8RX8QBj2A6Fasv2CmenrJtfepH7lFrxQ5/ON/nPW9RW+dFluTuuhc7IAffBm798WXinvsIHpnBUBPILoVG6+M++3TsGPg1mP06qvNcfj9VtF9j9G737kmtelcfeppordWAPQEoluxRvTZ9nPcEX3rWffKieZ7F2fd14rue9b94Hrpd0wntdu5uMfBp+qCmZNdjtG7YdATiG7F+ufRy+ej7uqd6/qMXb2z3rD6efT5Fv20Pum9RfQVeatFL5OXn0d/kNrtPL/g5cHJuAfqbg+DnkB0K7ZeGXfcPDNe3Zqb+bJ9Zdx3SyfjFhegnG4WfSlvtejzhY8WoatTu53bd188IXA5//qCR4RBPyC6FWuP0evr1Zur0Mvz6INX5cQvXev+urykffnptfKCcffi83wXer3oj7jWvbXw+r6za91XpHY61/sU9d0Xoi9+kgWPCYNeQHRlor18jHeYiQ1EV2RU7xiXF4TH+WQzoscGoivSuoZF60C2VdxFujOSKIguyfysW5wb9LUguhWIrsnX1+W56UO168ER3QpEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gARAfIAEQHyABEB8gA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" alt="Actual class LDT: the mean correct RT for each of the 60 items."><figcaption>Actual class LDT: the mean correct RT for each of the 60 items.</figcaption></figure></details><details class="optional-code"><summary>Check the item table</summary><pre><code class="language-r">nrow(items)
+table(items$type)
+</code></pre>
+<pre class="r-output"><code>[1] 60
+
+   word nonword 
+     40      20</code></pre></details></section><section id="task7"><h2>Step 7 Live model 1 Word length</h2><p class="part-label">Live class LDT</p><p class="walk-question">Among the words, how much does predicted mean RT change per extra letter? Is the slope significant?</p><div class="step-code"><pre><code class="language-r">words &lt;- subset(items, type == &quot;word&quot;)
+m_length &lt;- lm(rt_ms ~ word_length, data = words)
+anova(m_length)
+summary(m_length)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>The model uses <strong>40 word means</strong>.</p>
+<ul>
+<li><code>anova()</code>: <strong>F(1, 38) = 1.637, p ≈ .2085</strong>.</li>
+<li><code>summary()</code>: <strong>word_length = +15.846 ms per letter</strong>. The fitted line predicts a longer mean RT for longer words.</li>
+<li>The result is <strong>not significant at .05</strong>. These data do not provide sufficient evidence of a population linear relationship; they do not prove that the slope is zero.</li>
+<li><strong>R² ≈ .0413</strong>: the line accounts for about <strong>4.13% of the variation in these word means</strong>.</li>
+</ul>
+<p>The intercept is <strong>622.227 ms at 0 letters</strong>. The observed range is <strong>3–7 letters</strong>, so that intercept is part of the equation rather than a useful prediction for a real word.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: rt_ms
+            Df Sum Sq Mean Sq F value Pr(&gt;F)
+word_length  1  11996 11996.0  1.6371 0.2085
+Residuals   38 278447  7327.6               
+
+Call:
+lm(formula = rt_ms ~ word_length, data = words)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-141.363  -74.252   -3.409   62.147  198.560 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   622.23      68.54   9.079 4.67e-11 ***
+word_length    15.85      12.38   1.279    0.208    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 85.6 on 38 degrees of freedom
+Multiple R-squared:  0.0413,	Adjusted R-squared:  0.01607 
+F-statistic: 1.637 on 1 and 38 DF,  p-value: 0.2085</code></pre></details><details class="optional-code"><summary>Optional Show the line</summary><pre><code class="language-r">plot(rt_ms ~ word_length, data = words)
+abline(m_length, col = &quot;blue&quot;)
+</code></pre>
+<figure class="step-figure"><img loading="lazy" src="data:image/png;base64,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" alt="Actual class words: mean correct RT against letter length, with the fitted line."><figcaption>Actual class words: mean correct RT against letter length, with the fitted line.</figcaption></figure></details></section><section id="task8"><h2>Step 8 Live model 2 High and low frequency</h2><p class="part-label">Live class LDT</p><p class="walk-question">Do the high- and low-frequency words differ in mean RT?</p><div class="step-code"><pre><code class="language-r">m_freq &lt;- lm(rt_ms ~ frequency, data = words)
+anova(m_freq)
+summary(m_freq)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>The model uses <strong>20 high-frequency and 20 low-frequency word means</strong>. Here <code>frequency</code> is a <strong>categorical predictor</strong>: R compares <strong>low</strong> with the reference group <strong>high</strong>.</p>
+<ul>
+<li><code>anova()</code>: <strong>F(1, 38) = 28.668, p ≈ .000004370</strong>.</li>
+<li><code>summary()</code>: the intercept is <strong>652.313 ms</strong>, the fitted high-frequency mean.</li>
+<li><strong>frequencylow = +111.756 ms</strong>. The fitted low-frequency mean is <strong>652.313 + 111.756 = 764.069 ms</strong>.</li>
+</ul>
+<p>Low-frequency words received <strong>slower correct responses</strong>. The group difference is significant at .05. This coefficient is a difference between two groups, not a change per one unit of numeric frequency.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: rt_ms
+          Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+frequency  1 124894  124894  28.668 4.37e-06 ***
+Residuals 38 165549    4357                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = rt_ms ~ frequency, data = words)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-142.341  -44.959   -9.938   45.522  151.793 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    652.31      14.76  44.198  &lt; 2e-16 ***
+frequencylow   111.76      20.87   5.354 4.37e-06 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 66 on 38 degrees of freedom
+Multiple R-squared:   0.43,	Adjusted R-squared:  0.415 
+F-statistic: 28.67 on 1 and 38 DF,  p-value: 4.37e-06</code></pre></details><details class="optional-code"><summary>Optional Check the group means</summary><pre><code class="language-r">aggregate(rt_ms ~ frequency, data = words, mean)
+</code></pre>
+<pre class="r-output"><code>frequency    rt_ms
+1      high 652.3132
+2       low 764.0694</code></pre></details></section><section id="task9"><h2>Step 9 Live model 3 Words and nonwords</h2><p class="part-label">Live class LDT</p><p class="walk-question">Do words and nonwords differ in mean RT? Which table includes both?</p><div class="step-code"><pre><code class="language-r">m_type &lt;- lm(rt_ms ~ type, data = items)
+anova(m_type)
+summary(m_type)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>Use <strong>items</strong>, which includes <strong>all 60 item means</strong>. <code>words</code> would exclude every nonword. The reference level is <strong>word</strong>.</p>
+<ul>
+<li><code>anova()</code>: <strong>F(1, 58) = 11.062, p ≈ .001533</strong>.</li>
+<li><code>summary()</code>: the intercept is <strong>708.191 ms</strong>, the fitted word mean.</li>
+<li><strong>typenonword = +78.753 ms</strong>. The fitted nonword mean is <strong>786.944 ms</strong>.</li>
+</ul>
+<p>Correct responses were <strong>slower for nonwords</strong>, with a significant type difference at .05. These group means average the item means, giving each item equal weight.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: rt_ms
+          Df Sum Sq Mean Sq F value   Pr(&gt;F)   
+type       1  82693   82693  11.062 0.001533 **
+Residuals 58 433568    7475                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = rt_ms ~ type, data = items)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-138.28  -65.34  -21.85   70.02  207.67 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   708.19      13.67  51.804  &lt; 2e-16 ***
+typenonword    78.75      23.68   3.326  0.00153 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 86.46 on 58 degrees of freedom
+Multiple R-squared:  0.1602,	Adjusted R-squared:  0.1457 
+F-statistic: 11.06 on 1 and 58 DF,  p-value: 0.001533</code></pre></details><details class="optional-code"><summary>Optional Check the group means</summary><pre><code class="language-r">aggregate(rt_ms ~ type, data = items, mean)
+</code></pre>
+<pre class="r-output"><code>type    rt_ms
+1    word 708.1913
+2 nonword 786.9438</code></pre></details></section><section id="task10"><h2>Step 10 Extension Mixed-pair order in both experiments</h2><p class="part-label">OG LDT extension</p><p class="walk-question">For mixed pairs, which position of the nonword gives faster responses? Does the direction look the same in both experiments?</p><div class="step-code"><pre><code class="language-r">mixed1 &lt;- subset(og1, condition %in% c(&quot;word_nonword&quot;, &quot;nonword_word&quot;))
+m_order1 &lt;- lm(log_rt ~ condition, data = mixed1)
+anova(m_order1)
+summary(m_order1)
+
+mixed2 &lt;- subset(og2, condition %in% c(&quot;word_nonword&quot;, &quot;nonword_word&quot;))
+m_order2 &lt;- lm(log_rt ~ condition, data = mixed2)
+anova(m_order2)
+summary(m_order2)
+</code></pre>
+</div><details class="worked-result"><summary>Worked result</summary><p>The reference is <strong>word/nonword</strong> in both models. Read <strong>conditionnonword_word</strong> for the order difference.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">Trials</th>
+<th align="right">Coefficient</th>
+<th align="right">F</th>
+<th>p</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Experiment I</td>
+<td align="right">316</td>
+<td align="right">−0.19943</td>
+<td align="right">F(1, 314) = 36.401</td>
+<td>4.518e-09</td>
+<td>Nonword on top is faster</td>
+</tr>
+<tr>
+<td>Experiment II</td>
+<td align="right">1016</td>
+<td align="right">+0.05059</td>
+<td align="right">F(1, 1014) = 9.846</td>
+<td>.001751</td>
+<td>Nonword on top is slower</td>
+</tr>
+</tbody></table></div>
+<p>The back-transformed fitted values differ by about <strong>−18.08% in I</strong> and <strong>+5.19% in II</strong>, relative to word/nonword. The direction reverses, as in the earlier paper discussion. These models describe the order comparison <strong>separately within each experiment</strong>.</p>
+<h3>R output</h3><pre class="r-output"><code>Analysis of Variance Table
+
+Response: log_rt
+           Df  Sum Sq Mean Sq F value    Pr(&gt;F)    
+condition   1  3.0965 3.09653  36.401 4.518e-09 ***
+Residuals 314 26.7113 0.08507                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = log_rt ~ condition, data = mixed1)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.83213 -0.17280  0.04214  0.19428  0.88270 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            6.96115    0.02474 281.388  &lt; 2e-16 ***
+conditionnonword_word -0.19943    0.03305  -6.033 4.52e-09 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.2917 on 314 degrees of freedom
+Multiple R-squared:  0.1039,	Adjusted R-squared:  0.101 
+F-statistic:  36.4 on 1 and 314 DF,  p-value: 4.518e-09
+
+Analysis of Variance Table
+
+Response: log_rt
+            Df Sum Sq Mean Sq F value   Pr(&gt;F)   
+condition    1  0.650 0.65003  9.8457 0.001751 **
+Residuals 1014 66.947 0.06602                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Call:
+lm(formula = log_rt ~ condition, data = mixed2)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.80162 -0.16021  0.01074  0.16725  0.89558 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            7.15129    0.01139 627.912  &lt; 2e-16 ***
+conditionnonword_word  0.05059    0.01612   3.138  0.00175 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.2569 on 1014 degrees of freedom
+Multiple R-squared:  0.009616,	Adjusted R-squared:  0.00864 
+F-statistic: 9.846 on 1 and 1014 DF,  p-value: 0.001751</code></pre></details><details class="optional-code"><summary>Optional Convert both log differences to percentages</summary><pre><code class="language-r">100 * (exp(coef(m_order1)[2]) - 1)
+100 * (exp(coef(m_order2)[2]) - 1)
+</code></pre>
+<pre class="r-output"><code>conditionnonword_word 
+            -18.08011 
+conditionnonword_word 
+             5.188998</code></pre></details></section><section id="to-finish"><h2>A final check</h2>
+<p>For each result, name:</p>
+<ul>
+<li>the dataset and observations being modelled;</li>
+<li>the predictor and its reference group, if categorical;</li>
+<li>the outcome scale: <strong>log RT</strong> for the OG models, <strong>milliseconds</strong> for the live item means;</li>
+<li>the estimated change and the predictor’s p-value.</li>
+</ul>
+<p>The separate models answer separate questions. For example, the word-length and frequency models each use one predictor rather than fitting both together.</p>
+<p>For R’s own help pages, enter <code>?lm</code>, <code>?anova.lm</code>, or <code>?summary.lm</code> in the console.</p>
+</section><footer>OG data: simulated and calibrated to Meyer &amp; Schvaneveldt (1971). Live data: the class LDT from Session 03. All model outputs were generated from the supplied data files.</footer></main></body></html>
